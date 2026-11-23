@@ -1,6 +1,5 @@
 ---
-import manifest from "astro:config/server";
-import { mac } from "astro:schema";
+import Logo from "../assets/logo.svg";
 
 const menu = [
     { ad: "Ana Sayfa", link: "/" },
@@ -13,7 +12,7 @@ const menu = [
 const aktif = Astro.url.pathname;
 ---
 
-<header class="border-b border-stone-200 bg-white">
+<header class="border-b border-cizgi bg-zemin">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <a href="/" class="text-lg font-semibold tracking-tight">
             Eren Uzunoğlu Mimarlık
@@ -21,13 +20,11 @@ const aktif = Astro.url.pathname;
         <nav class="hidden gap-6 text-sm md:flex">
             {menu.map((m) => (
                 <a
-                    href={m.link}
-                    class={
-                        aktif === m.link
-                            ? "font-medium text-stone-900 "
-                            : "text-stone-500 hover:text-stone-900"
-                    }
+                    href="/"
+                    aria-label="EUA Mimarlık ana sayfa"
+                    class="text-marka"
                 >
+                    <Logo class="h-10-auto" />
                     {m.ad}
                 </a>
             ))}

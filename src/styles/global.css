@@ -1,1 +1,14 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Bodoni Moda Variable", ui-serif, Georgia, serif;
+
+  --color-zemin: #eff0f2;
+  --color-yuzey: #ffffff;
+  --color-marka: #443a42;
+  --color-murekkep: #2b2529;
+  --color-gri: #6f6a70;
+  --color-cizgi: #d9d9de;
+  --color-vurgu: #6e5868;
+}
