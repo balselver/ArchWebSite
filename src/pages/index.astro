@@ -1,17 +1,14 @@
 ---
-import "../styles/global.css";
-
+import Layout from "../layouts/Layout.astro";
 const ofisAdi = "Eren Uzunoğlu Mimarlık";
 const sehir = "Kayseri";
 ---
 
 <html lang="tr">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>{ofisAdi} | {sehir} Mimarlık Ofisi</title>
-	</head>
-	<body class="bg-stone-50 text-stone-900 antialiased">
+	<Layout
+		title="Eren Uzunoğlu Mimarlık | Kayseri Mimarlık Ofisi"
+		description="Kayseri'de villa, konut, iç mimarlık ve ruhsat projeleri"
+	>
 		<main class="mx-auto max-w-5xl px-6 py-24">
 			<p class="text-sm uppercase tracking-widest text-stone-500">
 				{sehir}
@@ -27,5 +24,5 @@ const sehir = "Kayseri";
 				Projenizi Konuşalım.
 			</a>
 		</main>
-	</body>
+	</Layout>
 </html>

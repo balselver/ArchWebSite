@@ -1,5 +1,5 @@
 ---
-import "../styles/global.css";
+import { Layout } from "../layouts/Layout.astro";
 
 const baslik = "Hakkımızda | Eren Uzunoğlu Mimarlık";
 const aciklama =
@@ -22,13 +22,10 @@ const yaklasim = [
 ---
 
 <html lang="tr">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{baslik}</title>
-        <meta name="description" content={aciklama} />
-    </head>
-    <body class="bg-stone-50 text-stone-900 antialiased">
+    <Layout
+        title="Eren Uzunoğlu Mimarlık | Hakkımızda"
+        description="Neler Yaptık "
+    >
         <header class="mx-auto max-w-5xl px-6 py-6">
             <a href="/" class="font-semibold">
                 Eren Uzunoğlu Mimarlık
@@ -90,5 +87,5 @@ const yaklasim = [
                 </a>
             </section>
         </main>
-    </body>
+    </Layout>
 </html>
