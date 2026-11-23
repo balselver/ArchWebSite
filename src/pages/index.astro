@@ -1,16 +1,31 @@
 ---
+import "../styles/global.css";
+
+const ofisAdi = "Eren Uzunoğlu Mimarlık";
+const sehir = "Kayseri";
 ---
 
-<html lang="en">
+<html lang="tr">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{ofisAdi} | {sehir} Mimarlık Ofisi</title>
 	</head>
-	<body>
-		<h1>Astro</h1>
+	<body class="bg-stone-50 text-stone-900 antialiased">
+		<main class="mx-auto max-w-5xl px-6 py-24">
+			<p class="text-sm uppercase tracking-widest text-stone-500">
+				{sehir}
+			</p>
+			<h1 class="mt-4 text-4xl font-semibold md:text-6xl">{ofisAdi}</h1>
+			<p class="mt-6 max-w-xl text-lg text-stone-600">
+				Villa, konut ticari yapı ve iç mimarlık projeleri.
+			</p>
+			<a
+				href="#"
+				class="mt-10 inline-block rounded-full bg-stone-900 px-6 py-3 text-while transition hover:bg-stone-700"
+			>
+				Projenizi Konuşalım.
+			</a>
+		</main>
 	</body>
 </html>
