@@ -1,0 +1,94 @@
+---
+import "../styles/global.css";
+
+const baslik = "Hakkımızda | Eren Uzunoğlu Mimarlık";
+const aciklama =
+    "Kayseri'de villa,konut,ticari yapı ve iç mımarlık projeleri üreten Eren Uzunoğlu Mimarlık'ın hikayesi ve çalışma yaklaşımı.";
+
+const yaklasim = [
+    {
+        baslik: "Bağlama saygı",
+        metin: "Her projeye arsayı, iklimi ve çevreyi koruyarak başlıyoruz",
+    },
+    {
+        baslik: "Şeffaf süreç",
+        metin: "Konseptten ruhsata kadar her adımı, süresiyle birlikte baştan paylaşıyoruz",
+    },
+    {
+        baslik: "Uygulanabilir tasarım",
+        metin: "Çizdiğimizin şantiyede ve bütçede karşılığı olmasına önem veriyoruz.",
+    },
+];
+---
+
+<html lang="tr">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{baslik}</title>
+        <meta name="description" content={aciklama} />
+    </head>
+    <body class="bg-stone-50 text-stone-900 antialiased">
+        <header class="mx-auto max-w-5xl px-6 py-6">
+            <a href="/" class="font-semibold">
+                Eren Uzunoğlu Mimarlık
+            </a>
+        </header>
+
+        <main class="mx-auto max-w-5xl px-6 pb-24">
+            <!--GİRİŞ-->
+            <section class="py-6">
+                <p class="text-sm uppercase tracking-widest text-stone-500">
+                    Hakkımızda
+                </p>
+                <h1 class="mt-4 text-4xl font-semibold md:text-5xl">
+                    Kayseri'de yaşanabilir mekanlar tasarlıyoruz
+                </h1>
+                <p class="mt-6 max-w-2xl text-lg text-stone-600">
+                    [ofisin kuruluş yılı ne tür projeler yaptığı ve hangi
+                    bölgede çalıştığı eklenecek]
+                </p>
+            </section>
+
+            <!-- kurucu mimar -->
+            <section class="grid gap-10 border-t border-stone-200 py-16 md:grid-cols-2">
+                <p>İmage gelecek</p>
+                <div>
+                    <h2 class="text-2xl font-semibold">Eren Uzunoğlu</h2>
+                    <p class="mt-1 text-stone-500">Kurucu Mimar</p>
+                    <p class="mt-6 text-stone-700">
+                        [Eğitim: hangi üni, mezuniyet yılı]
+                    </p>
+                    <p class="mt-4 text-stone-700">
+                        [Deneyim:kaç yıl, nerede, uzmanlık alanları]
+                    </p>
+                </div>
+            </section>
+
+            <!--Yaklaşım -->
+            <section class="border-t border-stone-200 py-16">
+                <h2 class="text-2xl font-semibold">Yaklaşımız</h2>
+                <ul class="mt-8 grid gap-8 md:grid-cols-3">
+                    {yaklasim.map((madde) => (
+                        <li>
+                            <h3 class="font-semibold">{madde.baslik}</h3>
+                            <p class="mt-2 text-stone-600">{madde.metin}</p>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+
+            <!--CTA -->
+            <section class="rounded-2xl bg-stone-900 px-8 py-12 text-white">
+                <h2 class="text-2xl font-semibold">Projenizi Konuşalım</h2>
+                <p class="mt-2 text-stone-300">İlk görüşme ücretsizdir</p>
+                <a
+                    href="/iletisim"
+                    class="mt-6 inline-block rounded-full bg-white px-6 py-3 text-stone-900 hover:bg-stone-200"
+                >
+                    İletişime Geçin
+                </a>
+            </section>
+        </main>
+    </body>
+</html>
