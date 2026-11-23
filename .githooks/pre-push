@@ -1,0 +1,7 @@
+#!/bin/sh
+echo "🔎 Push öncesi kontrol: npm run build çalışıyor..."
+npm run build || {
+  echo "❌ Build başarısız. Push iptal edildi. Hatayı düzeltip tekrar deneyin."
+  exit 1
+}
+echo "✅ Build başarılı, push devam ediyor."
