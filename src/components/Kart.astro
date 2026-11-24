@@ -1,0 +1,22 @@
+---
+interface Props {
+    baslik: string;
+    aciklama: string;
+    href?: string;
+}
+
+const { baslik, aciklama, href } = Astro.props;
+---
+
+<articale class="group flex h-full flex-col border border-cizgi bg-yuzey p-8 transition-shadow hover:shadow-lg">
+    <h3 class="font-serif text-2xl text-marka">{baslik}</h3>
+    <p class="mt-3 flex-1 leading-relaxed text-gri">{aciklama}</p>
+    {href && (
+        <a
+            href={href}
+            class="mt-6 text-xs font-medium uppercase tracking-[0.2em] text-marka group-hover:text-vurgu"
+        >
+            Detaylar →
+        </a>
+    )}
+</articale>
