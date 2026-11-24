@@ -1,9 +1,29 @@
 ---
+import { site } from "../data/site";
 const yil = new Date().getFullYear();
 ---
 
 <footer class="border-t border-cizgi bg-zemin">
-    <div class="mx-auto max-w-6xl px-6 py-8 text-sm text-gri">
-        © {yil} Eren Uzunoğlu Mimarlık · Kayseri
+    <div class="mx-auto grid max-w-6xl gap-8 px-6 py-12 text-sm text-gri md:grid-cols-3">
+        <div>
+            <p class="font-serif text-xl text-marka">{site.ad}</p>
+            <p class="mt-2">{site.tamAd}</p>
+        </div>
+        <address class="not-italic">
+            {site.adres.acikAdres}
+            <br />
+            {site.adres.postaKodu} {site.adres.ilce} / {site.adres.il}
+        </address>
+        <div class="space-y-1">
+            <a href={`tel:${site.telefonLink}`} class="block hover:text-vurgu">
+                {site.telefon}
+            </a>
+            <a href={`mailto:${site.eposta}`} class="block hover:text-vurgu">
+                {site.eposta}
+            </a>
+        </div>
+    </div>
+    <div class="border-t border-cizgi py-4 text-center text-xs text-gri">
+        © {yil} {site.tamAd}
     </div>
 </footer>
