@@ -1,0 +1,26 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Buton from "../components/Buton.astro";
+---
+
+<Layout
+    title="Sayfa bulunamadı | EUA Mimarlık"
+    description="Aradığınız sayfa bulunamadı."
+    noindex
+>
+    <section class="mx-auto max-w-3xl px-6 py-32 text-center">
+        <p class="font-serif text-8xl text-cizgi">404</p>
+        <h1 class="mt-6 font-serif text-4xl text-marka">
+            Bu sayfa henüz inşa edilmemiş
+        </h1>
+        <p class="mt-4 text-gri">
+            Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.
+        </p>
+        <div class="mt-10 flex flex-wrap justify-center gap-4">
+            <Buton href="/">Ana Sayfa</Buton>
+            <Buton href="/hizmetler" tur="cizgi">
+                Hizmetler
+            </Buton>
+        </div>
+    </section>
+</Layout>

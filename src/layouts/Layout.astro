@@ -1,0 +1,49 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import "@fontsource-variable/montserrat";
+import "@fontsource-variable/bodoni-moda";
+import "../styles/global.css";
+
+interface Props {
+    title: string;
+    description: string;
+    noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="tr">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <meta name="theme-color" content="#eff0f2" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta
+            property="og:image"
+            content="https://erenuzunoglu.com/og-image.jpg"
+        />
+        <meta property="og:locale" content="tr_TR" />
+
+        <title>{title}</title>
+        {noindex && <meta name="robots" content="noindex" />}
+        <meta name="description" content={description} />
+    </head>
+    <body class="flex min-h-screen flex-col bg-zemin font-sans text-murekkep antialiased">
+        <Header />
+        <main class="flex-1">
+            <slot />
+            <!--layout kullanan sayfanın içeriği buraya gelir -->
+        </main>
+        <Footer />
+    </body>
+</html>

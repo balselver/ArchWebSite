@@ -1,0 +1,90 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Buton from "../../components/Buton.astro";
+import Kart from "../../components/Kart.astro";
+import { hizmetler, type Hizmet } from "../../data/hizmetler";
+
+export function getStaticPaths() {
+    return hizmetler.map((hizmet) => ({
+        params: { slug: hizmet.slug },
+        props: { hizmet },
+    }));
+}
+
+interface Props {
+    hizmet: Hizmet;
+}
+
+const { hizmet } = Astro.props;
+const digerleri = hizmetler.filter((h) => h.slug !== hizmet.slug);
+---
+
+<Layout title={hizmet.seoBaslik} description={hizmet.seoAciklama}>
+    <article class="mx-auto max-w-4xl px-6 py-20">
+        <nav
+            aria-label="Sayfa yolu"
+            class="text-xs uppercase tracking-[0.2em] text-gri"
+        >
+            <a href="/" class="hover:text-vurgu">
+                Ana Sayfa
+            </a>
+            <span class="mx-2">/</span>
+            <a href="/hizmetler" class="hover:text-vurgu">
+                Hizmetler
+            </a>
+            <span class="mx-2">/</span>
+            <span class="text-marka" aria-current="page">
+                {hizmet.baslik}
+            </span>
+        </nav>
+
+        <h1 class="mt-6 font-serif text-4xl text-marka md:text-5xl">
+            {hizmet.baslik}
+        </h1>
+        <p class="mt-6 text-lg leading-relaxed text-murekkep">{hizmet.giris}</p>
+
+        <h2 class="mt-16 font-serif text-3xl text-marka">Neleri kapsıyor?</h2>
+        <ul class="mt-6 space-y-3">
+            {hizmet.kapsam.map((madde) => (
+                <li class="border-l-2 border-marka pl-4 text-murekkep">
+                    {madde}
+                </li>
+            ))}
+        </ul>
+
+        <h2 class="mt-16 font-serif text-3xl text-marka">
+            Süreç nasıl işliyor?
+        </h2>
+        <ol class="mt-6 space-y-5">
+            {hizmet.surec.map((adim, i) => (
+                <li class="flex gap-5">
+                    <span class="font-serif text-2xl text-vurgu">
+                        {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span class="pt-1.5 text-murekkep">{adim}</span>
+                </li>
+            ))}
+        </ol>
+
+        <div class="mt-16 bg-marka px-8 py-12 text-zemin">
+            <h2 class="font-serif text-3xl">Projenizi konuşalım</h2>
+            <p class="mt-2 opacity-80">İlk görüşme ücretsizdir.</p>
+            <Buton href="/iletisim" tur="acik" class="mt-6">
+                İletişime Geçin
+            </Buton>
+        </div>
+    </article>
+
+    <section class="mx-auto max-w-6xl border-t border-cizgi px-6 py-16">
+        <h2 class="font-serif text-3xl text-marka">Diğer hizmetler</h2>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {digerleri.map((h) => (
+                <Kart
+                    baslik={h.baslik}
+                    aciklama={h.kisa}
+                    href={`/hizmetler/${h.slug}`}
+                />
+            ))}
+        </div>
+    </section>
+</Layout>
