@@ -2,38 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Buton from "../components/Buton.astro";
 import Kart from "../components/Kart.astro";
-
-const hizmetler = [
-	{
-		baslik: "Villa ve Konut Projeleri",
-		aciklama:
-			"Kayseri ve çevresinde arsaya, yaşam biçiminize ve bütçenize göre tasarlanan müstakil ev ve villa projeleri.",
-		href: "/hizmetler/villa-konut-projeleri",
-	},
-	{
-		baslik: "İç Mimarlık",
-		aciklama:
-			"Konut ve iş yerleri için mekân kurgusu, malzeme seçimi ve uygulama projeleri.",
-		href: "/hizmetler/ic-mimarlik",
-	},
-	{
-		baslik: "Ofis ve Ticari Yapılar",
-		aciklama: "Markanızı yansıtan, verimli çalışma ve satış alanları.",
-		href: "/hizmetler/ofis-ticari",
-	},
-	{
-		baslik: "Ruhsat Projeleri",
-		aciklama:
-			"Melikgazi, Kocasinan ve Talas belediyelerine uygun mimari ruhsat projesi hazırlığı ve takibi.",
-		href: "/hizmetler/ruhsat-projesi",
-	},
-	{
-		baslik: "Kentsel Dönüşüm",
-		aciklama:
-			"Riskli yapı sürecinden yeni binanın teslimine kadar mimari danışmanlık.",
-		href: "/hizmetler/kentsel-donusum",
-	},
-];
+import { hizmetler } from "../data/hizmetler";
 
 const ofisAdi = "Eren Uzunoğlu Mimarlık";
 const sehir = "Kayseri";
@@ -64,7 +33,11 @@ const sehir = "Kayseri";
 
 		<div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 			{hizmetler.map((h) => (
-				<Kart baslik={h.baslik} aciklama={h.aciklama} href={h.href} />
+				<Kart
+					baslik={h.baslik}
+					aciklama={h.kisa}
+					href={`/hizmetler/${h.slug}`}
+				/>
 			))}
 		</div>
 

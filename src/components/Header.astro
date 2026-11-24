@@ -8,6 +8,8 @@ const menu = [
     { ad: "Projeler", link: "/projeler" },
     { ad: "İletişim", link: "/iletisim" },
 ];
+const aktifMi = (link: string) =>
+    link === "/" ? aktif === "/" : aktif.startsWith(link);
 
 const aktif = Astro.url.pathname;
 ---
@@ -21,9 +23,9 @@ const aktif = Astro.url.pathname;
             {menu.map((m) => (
                 <a
                     href={m.link}
-                    aria-label={aktif === m.link ? "page" : undefined}
+                    aria-label={aktifMi(m.link) ? "page" : undefined}
                     class={
-                        aktif === m.link
+                        aktifMi(m.link)
                             ? "font-medium text-marka"
                             : "text-gri hover:text-vurgu"
                     }
@@ -64,8 +66,8 @@ const aktif = Astro.url.pathname;
                 <li>
                     <a
                         href={m.link}
-                        aria-current={aktif === m.link ? "page" : undefined}
-                        class={`block py-3 ${aktif === m.link ? "font-medium text-marka" : "text-gri"}`}
+                        aria-current={aktifMi(m.link) ? "page" : undefined}
+                        class={`block py-3 ${aktifMi(m.link) ? "font-medium text-marka" : "text-gri"}`}
                     >
                         {m.ad}
                     </a>
