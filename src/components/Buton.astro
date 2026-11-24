@@ -1,0 +1,27 @@
+---
+interface Props {
+    href?: string;
+    tur?: "dolu" | "cizgi";
+    class?: string;
+}
+
+const { href, tur = "dolu", class: ekSinif = "" } = Astro.props;
+
+const temel =
+    "inline-flex items-center justify-center px-7 py-3 text-xs font-medium uppercase tracking-[0.2em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marka ";
+
+const turler = {
+    dolu: "bg-marka text-zemin hover:bg-vurgu",
+    cizgi: "border border-marka text-marka hover:bg-marka hover:text-zemin",
+};
+
+const Etiket = href ? "a" : "button";
+---
+
+<Etiket
+    href={href}
+    type={href ? undefined : "button"}
+    class={`${temel} ${turler[tur]} ${ekSinif}`}
+>
+    <slot />
+</Etiket>
