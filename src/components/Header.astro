@@ -14,20 +14,75 @@ const aktif = Astro.url.pathname;
 
 <header class="border-b border-cizgi bg-zemin">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="/" class="text-lg font-semibold tracking-tight">
-            Eren Uzunoğlu Mimarlık
+        <a href="/" aria-label="EUA Mimarlık ana sayfa" class="text-marka">
+            <Logo class="h-10 w-auto" />
         </a>
         <nav class="hidden gap-6 text-sm md:flex">
             {menu.map((m) => (
                 <a
-                    href="/"
-                    aria-label="EUA Mimarlık ana sayfa"
-                    class="text-marka"
+                    href={m.link}
+                    aria-label={aktif === m.link ? "page" : undefined}
+                    class={
+                        aktif === m.link
+                            ? "font-medium text-marka"
+                            : "text-gri hover:text-vurgu"
+                    }
                 >
-                    <Logo class="h-10-auto" />
                     {m.ad}
                 </a>
             ))}
         </nav>
+
+        <button
+            id="menu-buton"
+            type="button"
+            class="p-2 text-marka md:hidden"
+            aria-controls="mobil-menu"
+            aria-expanded="false"
+            aria-label="Menüyü aç"
+        >
+            <svg
+                class="h-6 w-6"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+            >
+                <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+        </button>
     </div>
+
+    <nav
+        id="mobil-menu"
+        class="hidden border-t border-cizgi md:hidden"
+        arial-label="Mobil Menü"
+    >
+        <ul class="flex flex-col px-6 py-2">
+            {menu.map((m) => (
+                <li>
+                    <a
+                        href={m.link}
+                        aria-current={aktif === m.link ? "page" : undefined}
+                        class={`block py-3 ${aktif === m.link ? "font-medium text-marka" : "text-gri"}`}
+                    >
+                        {m.ad}
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </nav>
 </header>
+
+<script>
+    const buton = document.getElementById("menu-buton");
+    const menu = document.getElementById("mobil-menu");
+
+    buton?.addEventListener("click", () => {
+        const acik = buton.getAttribute("aria-expanded") === "true";
+        buton.setAttribute("aria-expanded", String(!acik));
+        buton.setAttribute("arial-label", acik ? "Menüyü aç" : "Menüyü kapat");
+        menu?.classList.toggle("hidden");
+    });
+</script>
