@@ -1,18 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
-
-const baslik = "Hakkımızda | Eren Uzunoğlu Mimarlık";
-const aciklama =
-    "Kayseri'de villa,konut,ticari yapı ve iç mımarlık projeleri üreten Eren Uzunoğlu Mimarlık'ın hikayesi ve çalışma yaklaşımı.";
+import Buton from "../components/Buton.astro";
 
 const yaklasim = [
     {
         baslik: "Bağlama saygı",
-        metin: "Her projeye arsayı, iklimi ve çevreyi koruyarak başlıyoruz",
+        metin: "Her projeye arsayı, iklimi ve çevreyi okuyarak başlıyoruz.",
     },
     {
         baslik: "Şeffaf süreç",
-        metin: "Konseptten ruhsata kadar her adımı, süresiyle birlikte baştan paylaşıyoruz",
+        metin: "Konseptten ruhsata kadar her adımı, süresiyle birlikte baştan paylaşıyoruz.",
     },
     {
         baslik: "Uygulanabilir tasarım",
@@ -21,71 +18,64 @@ const yaklasim = [
 ];
 ---
 
-<html lang="tr">
-    <Layout
-        title="Eren Uzunoğlu Mimarlık | Hakkımızda"
-        description="Neler Yaptık "
-    >
-        <header class="mx-auto max-w-5xl px-6 py-6">
-            <a href="/" class="font-semibold">
-                Eren Uzunoğlu Mimarlık
-            </a>
-        </header>
+<Layout
+    title="Hakkımızda | Eren Uzunoğlu Mimarlık"
+    description="Kayseri'de villa, konut, ticari yapı ve iç mimarlık projeleri üreten Eren Uzunoğlu Mimarlık'ın hikâyesi ve çalışma yaklaşımı."
+>
+    <!-- Giriş -->
+    <section class="mx-auto max-w-6xl px-6 py-20">
+        <p class="text-xs uppercase tracking-[0.3em] text-gri">Hakkımızda</p>
+        <h1 class="mt-3 font-serif text-4xl text-marka md:text-5xl">
+            Kayseri'de yaşanabilir mekânlar tasarlıyoruz
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg text-murekkep">
+            [Ofisin kuruluş yılı, ne tür projeler yaptığı ve hangi bölgede
+            çalıştığı eklenecek]
+        </p>
+    </section>
 
-        <main class="mx-auto max-w-5xl px-6 pb-24">
-            <!--GİRİŞ-->
-            <section class="py-6">
-                <p class="text-sm uppercase tracking-widest text-stone-500">
-                    Hakkımızda
-                </p>
-                <h1 class="mt-4 text-4xl font-semibold md:text-5xl">
-                    Kayseri'de yaşanabilir mekanlar tasarlıyoruz
-                </h1>
-                <p class="mt-6 max-w-2xl text-lg text-stone-600">
-                    [ofisin kuruluş yılı ne tür projeler yaptığı ve hangi
-                    bölgede çalıştığı eklenecek]
-                </p>
-            </section>
+    <!-- Kurucu mimar -->
+    <section class="mx-auto grid max-w-6xl gap-10 border-t border-cizgi px-6 py-16 md:grid-cols-2">
+        <div class="flex aspect-[4/5] items-center justify-center bg-yuzey text-gri">
+            Fotoğraf gelecek
+        </div>
+        <div>
+            <h2 class="font-serif text-3xl text-marka">Eren Uzunoğlu</h2>
+            <p class="mt-1 text-xs uppercase tracking-[0.2em] text-gri">
+                Kurucu Mimar
+            </p>
+            <p class="mt-6 text-murekkep">
+                [Eğitim: hangi üniversite, mezuniyet yılı]
+            </p>
+            <p class="mt-4 text-murekkep">
+                [Deneyim: kaç yıl, nerede, uzmanlık alanları]
+            </p>
+        </div>
+    </section>
 
-            <!-- kurucu mimar -->
-            <section class="grid gap-10 border-t border-stone-200 py-16 md:grid-cols-2">
-                <p>İmage gelecek</p>
-                <div>
-                    <h2 class="text-2xl font-semibold">Eren Uzunoğlu</h2>
-                    <p class="mt-1 text-stone-500">Kurucu Mimar</p>
-                    <p class="mt-6 text-stone-700">
-                        [Eğitim: hangi üni, mezuniyet yılı]
-                    </p>
-                    <p class="mt-4 text-stone-700">
-                        [Deneyim:kaç yıl, nerede, uzmanlık alanları]
-                    </p>
-                </div>
-            </section>
+    <!-- Yaklaşım -->
+    <section class="mx-auto max-w-6xl border-t border-cizgi px-6 py-16">
+        <h2 class="font-serif text-3xl text-marka">Yaklaşımımız</h2>
+        <ul class="mt-8 grid gap-8 md:grid-cols-3">
+            {yaklasim.map((madde) => (
+                <li>
+                    <h3 class="text-xs font-medium uppercase tracking-[0.2em] text-marka">
+                        {madde.baslik}
+                    </h3>
+                    <p class="mt-3 text-gri">{madde.metin}</p>
+                </li>
+            ))}
+        </ul>
+    </section>
 
-            <!--Yaklaşım -->
-            <section class="border-t border-stone-200 py-16">
-                <h2 class="text-2xl font-semibold">Yaklaşımız</h2>
-                <ul class="mt-8 grid gap-8 md:grid-cols-3">
-                    {yaklasim.map((madde) => (
-                        <li>
-                            <h3 class="font-semibold">{madde.baslik}</h3>
-                            <p class="mt-2 text-stone-600">{madde.metin}</p>
-                        </li>
-                    ))}
-                </ul>
-            </section>
-
-            <!--CTA -->
-            <section class="rounded-2xl bg-stone-900 px-8 py-12 text-white">
-                <h2 class="text-2xl font-semibold">Projenizi Konuşalım</h2>
-                <p class="mt-2 text-stone-300">İlk görüşme ücretsizdir</p>
-                <a
-                    href="/iletisim"
-                    class="mt-6 inline-block rounded-full bg-white px-6 py-3 text-stone-900 hover:bg-stone-200"
-                >
-                    İletişime Geçin
-                </a>
-            </section>
-        </main>
-    </Layout>
-</html>
+    <!-- Çağrı -->
+    <section class="mx-auto max-w-6xl px-6 pb-20">
+        <div class="bg-marka px-8 py-12 text-zemin">
+            <h2 class="font-serif text-3xl">Projenizi konuşalım</h2>
+            <p class="mt-2 opacity-80">İlk görüşme ücretsizdir.</p>
+            <Buton href="/iletisim" tur="acik" class="mt-6">
+                İletişime Geçin
+            </Buton>
+        </div>
+    </section>
+</Layout>

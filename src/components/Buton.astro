@@ -1,7 +1,7 @@
 ---
 interface Props {
     href?: string;
-    tur?: "dolu" | "cizgi";
+    tur?: "dolu" | "cizgi" | "acik";
     class?: string;
 }
 
@@ -13,6 +13,7 @@ const temel =
 const turler = {
     dolu: "bg-marka text-zemin hover:bg-vurgu",
     cizgi: "border border-marka text-marka hover:bg-marka hover:text-zemin",
+    acik: "border border-zemin text-zemin hover:bg-zemin hover:text-marka",
 };
 
 const Etiket = href ? "a" : "button";
