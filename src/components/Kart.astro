@@ -8,7 +8,7 @@ interface Props {
 const { baslik, aciklama, href } = Astro.props;
 ---
 
-<articale class="group flex h-full flex-col border border-cizgi bg-yuzey p-8 transition-shadow hover:shadow-lg">
+<article class="group flex h-full flex-col border border-cizgi bg-yuzey p-8 transition-shadow hover:shadow-lg">
     <h3 class="font-serif text-2xl text-marka">{baslik}</h3>
     <p class="mt-3 flex-1 leading-relaxed text-gri">{aciklama}</p>
     {href && (
@@ -19,4 +19,4 @@ const { baslik, aciklama, href } = Astro.props;
             Detaylar →
         </a>
     )}
-</articale>
+</article>
