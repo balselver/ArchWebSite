@@ -23,7 +23,7 @@ const aktif = Astro.url.pathname;
             {menu.map((m) => (
                 <a
                     href={m.link}
-                    aria-label={aktifMi(m.link) ? "page" : undefined}
+                    aria-current={aktifMi(m.link) ? "page" : undefined}
                     class={
                         aktifMi(m.link)
                             ? "font-medium text-marka"
@@ -59,7 +59,7 @@ const aktif = Astro.url.pathname;
     <nav
         id="mobil-menu"
         class="hidden border-t border-cizgi md:hidden"
-        arial-label="Mobil Menü"
+        aria-label="Mobil Menü"
     >
         <ul class="flex flex-col px-6 py-2">
             {menu.map((m) => (
@@ -84,7 +84,7 @@ const aktif = Astro.url.pathname;
     buton?.addEventListener("click", () => {
         const acik = buton.getAttribute("aria-expanded") === "true";
         buton.setAttribute("aria-expanded", String(!acik));
-        buton.setAttribute("arial-label", acik ? "Menüyü aç" : "Menüyü kapat");
+        buton.setAttribute("aria-label", acik ? "Menüyü aç" : "Menüyü kapat");
         menu?.classList.toggle("hidden");
     });
 </script>
