@@ -2,6 +2,8 @@
 import Layout from "../layouts/Layout.astro";
 import Buton from "../components/Buton.astro";
 import { site, whatsappLinki } from "../data/site";
+import IletisimFormu from "../components/IletisimFormu.tsx";
+import { hizmetler } from "../data/hizmetler";
 ---
 
 <Layout
@@ -95,10 +97,21 @@ import { site, whatsappLinki } from "../data/site";
                         Hemen Arayın
                     </Buton>
                 </div>
-                <p class="mt-8 text-sm text-gri">
-                    İletişim formu yakında eklenecek.
-                </p>
+
             </div>
+        </div>
+
+                <!-- İletişim formu (React) -->
+        <div class="mt-20 border-t border-cizgi pt-16">
+            <h2 class="font-serif text-3xl text-marka">Bize yazın</h2>
+            <p class="mb-10 mt-3 text-gri">
+                Formu doldurun, biz size dönüş yapalım. * ile işaretli alanlar
+                zorunludur.
+            </p>
+            <IletisimFormu
+                hizmetler={hizmetler.map((h) => h.baslik)}
+                client:load
+            />
         </div>
     </section>
 </Layout>
